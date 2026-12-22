@@ -11381,3 +11381,15 @@ header.masthead .bg-circle-4 {
     font-size: 4rem;
   }
 }
+/* Ada Alumni: event and member lists */
+.ada-list {
+  margin: 0;
+  padding: 0;
+}
+.event-name,
+.event-link {
+  color: #08D19B;
+}
+.event-details {
+  font-size: 12px;
+}
