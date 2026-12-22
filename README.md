@@ -1,11 +1,8 @@
 # Ada Alumni website
 
-Hosted on GitHub Pages, which builds it with Jekyll.
+Plain HTML, CSS and JavaScript. There is no build step.
 
-- Menu, header, footer and `<head>` live in `_layouts/default.html`. Edit them there once.
-- Each page holds only its heading (between the `---` lines) and its content.
-- New page: copy an existing one, then add it to the menu in `_layouts/default.html`.
-- Newsletters in `newsletter/` are standalone email HTML and do not use the layout.
-
-Opening a page file directly no longer shows the menu or styling. To preview locally,
-install Jekyll (`gem install jekyll`) and run `jekyll serve`.
+- Menu, header and footer live in `js/layout.js`. Edit them there once.
+- `<head>` is repeated in every page. Keep the copies identical.
+- New page: copy an existing one, change the heading and content, then add it to the menu in `js/layout.js`.
+- Newsletters in `newsletter/` are standalone email HTML and do not use the shared layout.

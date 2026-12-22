@@ -1,45 +1,14 @@
-<!DOCTYPE html>
-<html lang="en">
-  <head>
-    <meta charset="utf-8" />
-    <meta
-      name="viewport"
-      content="width=device-width, initial-scale=1, shrink-to-fit=no"
-    />
-    <meta
-      name="title"
-      content="Ada Alumni, for Mathematics and Computer Science alumni of TU/e"
-    />
-    <meta
-      name="description"
-      content="Ada Alumni offers a network for alumni of the department M&amp;CS of Eindhoven University of Technology."
-    />
-    <meta
-      name="keywords"
-      content="Ada Alumni,Ada,Alumni,TU/e,Technische Universiteit Eindhoven,Eindhoven University of Technology,Mathematics,Computer Science,Wiskunde,Informatica"
-    />
-    <meta name="robots" content="index, follow" />
-    <meta name="author" content="Nicky van den Berg" />
-    <title>Ada Alumni</title>
-    <link rel="icon" type="image/x-icon" href="assets/favicon.ico" />
-    <!-- Font Awesome icons (free version)-->
-    <script
-      src="https://use.fontawesome.com/releases/v5.15.4/js/all.js"
-      crossorigin="anonymous"
-    ></script>
-    <!-- Google fonts-->
-    <link
-      href="https://fonts.googleapis.com/css?family=Catamaran:100,200,300,400,500,600,700,800,900"
-      rel="stylesheet"
-    />
-    <link
-      href="https://fonts.googleapis.com/css?family=Lato:100,100i,300,300i,400,400i,700,700i,900,900i"
-      rel="stylesheet"
-    />
-    <!-- Core theme CSS (includes Bootstrap)-->
-    <link href="css/styles.css" rel="stylesheet" />
-  </head>
-  <body id="page-top">
+// Shared menu, header and footer for all pages. Edit them here.
+// Pages use <site-header heading="Title"></site-header> and <site-footer></site-footer>.
+// In the heading, "|" starts a new line.
+
+customElements.define('site-header', class extends HTMLElement {
+  connectedCallback() {
+    const lines = this.getAttribute('heading').split('|')
+      .map((line) => `<h1 class="masthead-subheading mb-0">${line}</h1>`)
+      .join('');
+    this.style.display = 'contents';
+    this.innerHTML = `
     <!-- Navigation-->
     <nav class="navbar navbar-expand-lg navbar-dark navbar-custom fixed-top">
       <div class="container px-5">
@@ -90,9 +59,7 @@
     <header class="masthead text-center text-white">
       <div class="masthead-content">
         <div class="container px-5">
-          {% for line in page.heading %}
-          <h1 class="masthead-subheading mb-0">{{ line }}</h1>
-          {%- endfor %}
+          ${lines}
         </div>
       </div>
       <div class="bg-circle-1 bg-circle"></div>
@@ -100,7 +67,14 @@
       <div class="bg-circle-3 bg-circle"></div>
       <div class="bg-circle-4 bg-circle"></div>
     </header>
-    {{ content }}
+    `;
+  }
+});
+
+customElements.define('site-footer', class extends HTMLElement {
+  connectedCallback() {
+    this.style.display = 'contents';
+    this.innerHTML = `
     <!-- Footer-->
     <footer class="py-5 bg-black">
       <div class="container px-5">
@@ -123,9 +97,6 @@
         </p>
       </div>
     </footer>
-    <!-- Bootstrap core JS-->
-    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/js/bootstrap.bundle.min.js"></script>
-    <!-- Core theme JS-->
-    <script src="js/scripts.js"></script>
-  </body>
-</html>
+    `;
+  }
+});
